@@ -10,7 +10,13 @@ POSICIONES = {
 }
 
 def cargar_datos(ruta: str = "data/plantilla.json") -> List[Dict]:
-    """Carga la plantilla desde un archivo JSON."""
+    """
+    Carga la plantilla desde un archivo JSON.
+
+    :param ruta: Ruta del archivo JSON.
+    :return: Lista de jugadores (cada jugador es un diccionario).
+    """
+
     try:
         with open(ruta, "r", encoding="utf-8") as f:
             return json.load(f)
@@ -20,17 +26,36 @@ def cargar_datos(ruta: str = "data/plantilla.json") -> List[Dict]:
         return []
 
 def guardar_datos(plantilla: List[Dict], ruta: str = "data/plantilla.json") -> None:
-    """Guarda la plantilla en un archivo JSON."""
+    """
+    Guarda la plantilla en un archivo JSON.
+
+    :param plantilla: Lista de jugadores.
+    :param ruta: Ruta del archivo JSON.
+    """
+        
     with open(ruta, "w", encoding="utf-8") as f:
         json.dump(plantilla, f, indent=4, ensure_ascii=False)
 
 def añadir_jugador(plantilla: list, jugador: dict) -> None:
-    """Añade un jugador y ordena la plantilla por dorsal."""
+    """
+    Añade un jugador a la plantilla y ordena la lista por dorsal.
+
+    :param plantilla: Lista de jugadores.
+    :param jugador: Diccionario con datos del jugador.
+    """
+
     plantilla.append(jugador)
     plantilla.sort(key=lambda x: x["dorsal"])
 
 def eliminar_jugador(plantilla: List[Dict], dorsal: int) -> bool:
-    """Elimina un jugador según su dorsal. Devuelve True si se eliminó."""
+    """
+    Elimina un jugador según su dorsal.
+
+    :param plantilla: Lista de jugadores.
+    :param dorsal: Dorsal del jugador a eliminar.
+    :return: True si se eliminó, False si no se encontró.
+    """
+        
     for j in plantilla:
         if j["dorsal"] == dorsal:
             plantilla.remove(j)
@@ -38,7 +63,15 @@ def eliminar_jugador(plantilla: List[Dict], dorsal: int) -> bool:
     return False
 
 def modificar_jugador(plantilla: list, dorsal: int, nuevo: dict) -> bool:
-    """Modifica los datos de un jugador según su dorsal y ordena la plantilla."""
+    """
+    Modifica un jugador según su dorsal y ordena la plantilla.
+
+    :param plantilla: Lista de jugadores.
+    :param dorsal: Dorsal del jugador a modificar.
+    :param nuevo: Diccionario con los nuevos datos.
+    :return: True si se modificó, False si no se encontró.
+    """
+
     for i, j in enumerate(plantilla):
         if j["dorsal"] == dorsal:
             plantilla[i] = nuevo
@@ -47,20 +80,37 @@ def modificar_jugador(plantilla: list, dorsal: int, nuevo: dict) -> bool:
     return False
 
 def buscar_jugador(plantilla: List[Dict], dorsal: int) -> Dict:
-    """Busca un jugador por dorsal. Devuelve el jugador o None."""
+    """
+    Busca un jugador por dorsal.
+
+    :param plantilla: Lista de jugadores.
+    :param dorsal: Dorsal a buscar.
+    :return: Diccionario del jugador si se encuentra, None si no.
+    """
+
     for j in plantilla:
         if j["dorsal"] == dorsal:
             return j
     return None
 
 def ordenar_plantilla_por_dorsal(plantilla: list) -> list:
-    """Devuelve una nueva lista de jugadores ordenada por dorsal."""
+    """
+    Devuelve la plantilla ordenada por dorsal.
+
+    :param plantilla: Lista de jugadores.
+    :return: Nueva lista ordenada por dorsal.
+    """
+
     return sorted(plantilla, key=lambda j: j["dorsal"])
 
 def estadisticas_por_posicion(plantilla: list) -> dict:
     """
-    Devuelve un diccionario con la cantidad de jugadores por posición.
+    Calcula la cantidad de jugadores por posición.
+
+    :param plantilla: Lista de jugadores.
+    :return: Diccionario con posiciones como claves y cantidad como valores.
     """
+
     contador = {"Portero": 0, "Defensa": 0, "Centrocampista": 0, "Delantero": 0}
     for jugador in plantilla:
         pos = jugador.get("posicion")
@@ -69,7 +119,13 @@ def estadisticas_por_posicion(plantilla: list) -> dict:
     return contador
 
 def exportar_csv(plantilla: list, archivo="plantilla.csv") -> None:
-    """Exporta la plantilla a un archivo CSV."""
+    """
+    Exporta la plantilla a un archivo CSV.
+
+    :param plantilla: Lista de jugadores.
+    :param archivo: Ruta del archivo CSV.
+    """
+    
     if not plantilla:
         print("No hay jugadores para exportar.")
         return

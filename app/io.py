@@ -18,7 +18,12 @@ def mostrar_menu() -> None:
     print("8. Salir")
 
 def elegir_posicion() -> str:
-    """Permite al usuario elegir la posición mediante un número."""
+    """
+    Permite al usuario elegir la posición mediante un número.
+    
+    :return: Posición elegida como cadena.
+    """
+
     while True:
         print("Elige la posición del jugador:")
         for key, value in POSICIONES.items():
@@ -33,7 +38,14 @@ def elegir_posicion() -> str:
             print("Debes introducir un número.")
 
 def pedir_datos_jugador(plantilla: list) -> dict:
-    """Pide datos del jugador al usuario y devuelve un diccionario solo si el dorsal no existe."""
+    """
+    Pide los datos del jugador al usuario.
+    Valida que el dorsal no exista y que edad/dorsal sean números.
+    Si la nacionalidad queda vacía, se asigna 'N/A'.
+
+    :param plantilla: Lista de jugadores para validar dorsal.
+    :return: Diccionario con los datos del jugador.
+    """
     
     while True:
         try:
@@ -75,6 +87,7 @@ def pedir_datos_jugador(plantilla: list) -> dict:
 
 def mostrar_plantilla(plantilla: list) -> None:
     """Muestra la plantilla ordenada por dorsal con colores según posición y nacionalidad."""
+    
     if not plantilla:
         print(Fore.YELLOW + "La plantilla está vacía.")
         return

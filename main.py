@@ -6,6 +6,12 @@ from app.funciones import (
 from app.io import mostrar_menu, pedir_datos_jugador, mostrar_plantilla, limpiar_pantalla, pausa
 
 def main():
+    """
+    Función principal del programa.
+    Controla el flujo principal del gestor de plantilla usando match/case.
+    Gestiona todas las opciones: ver, añadir, modificar, eliminar, estadísticas, exportar CSV y salir.
+    """
+    
     plantilla = cargar_datos()
 
     while True:
